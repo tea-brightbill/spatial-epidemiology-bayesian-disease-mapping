@@ -1,0 +1,24 @@
+# Study 08 v1.0 | Post-review precision sensitivity plan
+
+## Scope and disclosure
+
+This supplement is a response to independent review. It follows the accepted analysis and does not amend the [primary protocol](Protocol.md). The prespecified 19,999 simulations per period gave early Northampton and Robeson Holm values of 0.080. The reviewer reported an early two-million-replicate estimate near 0.051 for Northampton. Those observations motivated this precision check. The reviewer's counts will not be pooled with these data. No scientific model, graph, outcome, threshold, prior, prediction, multiplicity family or county will be selected using the supplementary results.
+
+## Fixed design
+
+- Draw exactly **10,000,000 new multinomial maps per period**, 20,000,000 total. Use NumPy PCG64 with independent child streams from SeedSequence entropy 812025073 and explicit spawn keys (0,) for 1974–78 and (1,) for 1979–84. Neither stream reuses an original seed. Use ascending FIPS order in each window. One child stream remains continuous across 1,000 batches of 10,000 maps per window.
+- Condition on 667 and 836 total deaths respectively. The 100 category probabilities are the county live-birth shares in each period, using the same thousands-of-births arithmetic as in the primary analysis. This assumes homogeneous underlying mortality within a period. No extra-Poisson model or altered geography enters this comparison.
+- Use exactly the accepted 246 undirected CR85 edges with binary weights normalized by each focal degree. For a map Y compute E from its period total and birth shares, Pearson residuals (Y − E)/sqrt(E), and z by subtracting their unweighted county mean. Local Moran I for county i is z_i times (Wz)_i divided by the mean square of z. Check each observed value against the original table.
+- Count inclusive lower and upper tails L and U with the original numerical tolerance of 1e−12. Report both counts including ties. Use p = min(1, 2 min(L + 1, U + 1)/(B + 1)). Apply Holm step-down adjustment across all 200 county-period tests jointly. Sort the probabilities, multiply by the numbers of hypotheses still in the ordered family, take running maxima and cap at one. Use the original 0.05 rule. Report unrounded decision inputs and every county comparison.
+- Original exports store two-sided probabilities. Recover both original directional counts by replaying only the identical 19,999 original maps for each period with original PCG64 seeds 898173 and 898174. Require agreement with all 200 stored unadjusted and adjusted probabilities. This is deterministic reconstruction, separate from the 20 million new maps. No additional independent draws, tuning, threshold-dependent extensions or early stopping. On interruption restore the last complete batch and random generator state. Retain the full run irrespective of direction.
+- Use 64-bit accumulators. Save batch counts and input checksums. Log progress by number of maps only. Compute and inspect supplementary probabilities only when both windows are complete.
+
+## Monte Carlo uncertainty
+
+The targets of these intervals are the limiting probabilities under the specified reference distribution, conditional on the observed counts, graph and births. For each run size separately, use two-sided equal-tailed Clopper–Pearson limits on binomial hit counts before the add-one correction. Report the plug-in Monte Carlo standard error for each raw directional proportion. Inclusive tails may overlap. Do not assume independent counties or tails.
+
+1. For each test, assign error 0.05/2 to each directional interval. Take twice the smaller lower endpoint and twice the smaller upper endpoint, with capping at one. This gives at least 95% coverage for its ideal two-sided probability and allows either tail to be smaller.
+2. For a simultaneous band, use error 0.05/400 per directional interval. Form two-sided endpoints as above, then apply the full Holm algorithm independently to the two vectors of 200 endpoints. Holm adjusted values are coordinatewise monotone. The simultaneous bounds therefore allow rank changes and are conservative under dependence. Report the original and supplementary adjusted bands separately. They describe Monte Carlo error only.
+3. Check both tails and all 200 adjustments and bands independently in R with separate functions for the statistic, beta quantiles and Holm. Verify saved batch totals, deterministic original reconstruction, identities of the historical inputs and immutability of the primary results and accepted draws. Compare the fixed estimates with the interval around 0.05 without declaring an exact threshold decision when a band spans it.
+
+This plan is recorded locally before supplementary execution. The accompanying checksum record is an internal freeze, without external registration or a trusted timestamp.

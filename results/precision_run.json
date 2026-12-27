@@ -1,0 +1,35 @@
+{
+  "lock_sha256": "c9b642c8252db775e528943c927660268726cb06ffd86cccec2816365c48b449",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "entropy": 812025073,
+  "original_replay_seeds": [
+    898173,
+    898174
+  ],
+  "tests": 200,
+  "streams": [
+    {
+      "period": "1974-78",
+      "draws": 10000000,
+      "batches": 1000,
+      "per_batch": 10000,
+      "spawn_key": [
+        0
+      ],
+      "counts_sha256": "ee0931160fb8f2fba86f1bcfba2714397901c5af2281e5c67de005d738dc7d22",
+      "end_state_sha256": "7ccbd4cc01a5d46af8e3f382acd161dbe81bedb06cf9a46d8dcb0df37ed5e67e"
+    },
+    {
+      "period": "1979-84",
+      "draws": 10000000,
+      "batches": 1000,
+      "per_batch": 10000,
+      "spawn_key": [
+        1
+      ],
+      "counts_sha256": "758a47e39b2699981d9621e76f000c68595290c48a62b7e3c6ab301023ad347e",
+      "end_state_sha256": "74c62af15fad7f9dd5b9dc7a92891085e2b3f20f4ea5e3ba0344f80c0a98a570"
+    }
+  ]
+}

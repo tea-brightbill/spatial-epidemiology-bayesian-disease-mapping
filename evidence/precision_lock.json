@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-27T05:22:48.303284+00:00",
+  "source_archive_sha256": "6d704f78ae6f733615b1da3e089989563346db46dbfe9026b144f80aade355f9",
+  "new_replicates_per_window": 10000000,
+  "batch_size": 10000,
+  "bit_generator": "PCG64",
+  "entropy": 812025073,
+  "spawn_keys": [
+    [
+      0
+    ],
+    [
+      1
+    ]
+  ],
+  "sha256": {
+    "docs/Precision-plan.md": "37623d81f714c253558d385a5ddeddb0c93e5aa6ecb607170208a9b55bc49470",
+    "code/precision.py": "d646d10f1858458186e4f6c17935471e74893b85f2802602c2d615b8a1a94a56",
+    "results/design.csv": "a280fa9265b94a2fafe4827bfb3914069398bd37150be2f6dc3afe3e0b5f61de",
+    "results/areas.csv": "1c0f2a16d27014c5ca5978ce481965c0504a34802d2581111de89e6400c296f5",
+    "results/edges.csv": "3205eda291be56c7714ebf2a4e46ec2886764998c4350a1ee862c1153a993d3d",
+    "results/local.csv": "572114fbd818ba4cbb4899b1b891e622824948529d9c1d179e2bfbe3d3c582f6",
+    "code/07_spatial.py": "aabf2f0a1de136d378c35b519e95779c63ca83f991c8d376886e43d5dd90a9ff",
+    "code/shared.py": "4013b7938bc2fdfd64eb8ccd19395071072e6e19feac9bdaa38f6c57b6b1e265",
+    "docs/Protocol.md": "d3537857dcaa3c334371a2c7c04fbc301a765204860bf05178a63af24e3afcce",
+    "evidence/protocol_lock.json": "a413c8d229ea832bc08c232ead37f78078432cef4206f6c6eda925dd704b5286",
+    "evidence/forecast_lock.json": "bad409eb8503b096f1d7f7363d871aa1e85d0f4719c1301a58ca5fef307e19dd"
+  }
+}

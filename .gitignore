@@ -1,0 +1,10 @@
+/private/
+/private-review/
+__pycache__/
+*.pyc
+*.sqlite
+.venv/
+.Rhistory
+.RData
+.DS_Store
+Thumbs.db

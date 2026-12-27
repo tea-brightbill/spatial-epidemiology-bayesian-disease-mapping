@@ -1,0 +1,5 @@
+graph,edges,components,sizes,isolates,min_degree,max_degree,difference_CR85,difference_seat30
+CR85,246,1,100,,1,9,0,93
+CC89,197,3,98|1|1,Dare|Hyde,0,8,93,2
+queen,245,1,100,,2,9,5,92
+rook,231,1,100,,2,9,19,80

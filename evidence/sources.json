@@ -1,0 +1,29 @@
+[
+  {
+    "file": "PACKAGES.gz",
+    "url": "https://cran.r-project.org/src/contrib/PACKAGES.gz",
+    "utc": "2026-12-27T04:38:01.682414+00:00",
+    "bytes": 2017825,
+    "sha256": "f110076ce7837991c594407428bb86f2d77aa3daf7cbcd6749244c5e7646cabd"
+  },
+  {
+    "file": "spData_2.3.5.tar.gz",
+    "url": "https://cran.r-project.org/src/contrib/spData_2.3.5.tar.gz",
+    "utc": "2026-12-27T04:38:03.249316+00:00",
+    "bytes": 3806737,
+    "sha256": "034d35d93445c710a51b0cbd4def2d642791c51d6fc97a9bc721fe7dd3abb015",
+    "package": "spData",
+    "version": "2.3.5",
+    "cran_md5": "62a3899b6e84ac07e04e9a5999e59d6c"
+  },
+  {
+    "file": "spdep_1.4-3.tar.gz",
+    "url": "https://cran.r-project.org/src/contrib/spdep_1.4-3.tar.gz",
+    "utc": "2026-12-27T04:38:05.008708+00:00",
+    "bytes": 4663878,
+    "sha256": "4ca162eb392cd7ab942d2eb6e00a998b84d96eb42c47449dc52336865b6cc460",
+    "package": "spdep",
+    "version": "1.4-3",
+    "cran_md5": "cb680130041f8d8f5433a56ea4eab948"
+  }
+]

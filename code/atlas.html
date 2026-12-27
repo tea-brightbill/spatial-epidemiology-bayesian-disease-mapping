@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>County atlas · Historical sudden infant mortality</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf3f4;color:#112f46;font:16px/1.5 system-ui,sans-serif}
+header{background:#103046;color:#fff;border-bottom:5px solid #00a99a}
+main,header div{max-width:1440px;margin:auto;padding:1.5rem 3.5vw}
+small,label{font-size:.78rem;font-weight:720;letter-spacing:.09em;text-transform:uppercase}
+header small{color:#8fe1cd}
+h1,h2{font: bold 2.25rem/1.15 Georgia,serif;margin:.35rem 0}
+h2{font-size:1.7rem}h3{font-size:1rem;color:#026960;margin:1rem 0 .4rem}
+p{margin:.35rem 0 .6rem}
+header a{color:#fff;float:right}a{color:#00655f;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(345px,1fr);gap:1rem}
+section,aside{background:#fff;padding:1.3rem;border-radius:6px;border:1px solid #d9e4e8;min-width:0}
+select,button{font:inherit;font-weight:580;padding:.55rem .68rem;border:1px solid #80939e;border-radius:4px;background:white;color:#122f45;max-width:100%}
+select{margin:.3rem 0 .8rem;width:100%}
+button{cursor:pointer}button:hover{background:#e5f5f2}
+:focus-visible{outline:3px solid #d79122;outline-offset:2px}
+svg{display:block;width:100%;margin:.4rem 0;overflow:visible}
+path{stroke:#233f50;stroke-width:.62;cursor:pointer;fill-rule:evenodd}
+path:hover{stroke:#111;stroke-width:2.4}
+path.chosen{stroke:#fff;stroke-width:2.7;filter:drop-shadow(0 0 1.9px #000)}
+#hover{min-height:1.7rem;color:#075e58;font-weight:680}
+.legend{margin:.4rem auto;width:94%;font-size:.86rem;color:#385467}
+#ramp{height:.9rem;border:1px solid #b2c7c8}
+#ticks,.between{display:flex;justify-content:space-between;align-items:center;gap:.35rem;flex-wrap:wrap}
+.hint,footer,details{font-size:.91rem;color:#415a6b}
+#detail{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:.87rem}
+th,td{padding:.37rem .2rem;text-align:right;border-bottom:1px solid #dce5eb}
+th:first-child{text-align:left}th{font-weight:600}
+#value{font-size:1.3rem;color:#00655f;font-weight:bold}
+.note{padding:.8rem;background:#eaf6f4;border-left:4px solid #00776f;margin-top:1rem}
+footer{padding:1.3rem 0}summary{cursor:pointer;font-weight:bold}
+@media(max-width:950px){.grid{grid-template-columns:100%}main,header div{padding:1rem}section,aside{padding:.8rem}h1{font-size:1.7rem}header a{float:none;display:block;margin-bottom:.5rem}select{font-size:.9rem}}
+.selectors{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:1rem}.selectors>div{min-width:0}
+#explain{margin-top:1rem;color:#25495d;min-height:3rem}#detail{scroll-margin-top:1rem}
+#keys a{white-space:nowrap}#unit{font-size:.95rem}.bands{font-size:.84rem;color:#415a6b;background:#f0f6f8;padding:.56rem .58rem;margin:.5rem 0}
+.guide{margin:1rem 0;border-top:1px solid #cfdee5}.grid{grid-template-columns:minmax(0,1.95fr) minmax(374px,1fr)}
+@media(max-width:960px){.grid{grid-template-columns:100%}}
+@media(max-width:560px){.selectors{grid-template-columns:100%;gap:0}select{margin-bottom:.35rem;font-size:1rem}#keys{margin-top:.35rem}#explain{min-height:0}.precision{font-size:.82rem}#ticks{font-size:.79rem}#detail h2{font-size:1.52rem}}
+</style></head>
+<body><header><div><a href="../report/Study.html">Scientific report ↗</a><small>Study 08 · v1.0 &nbsp; / &nbsp; North Carolina &nbsp; · &nbsp; 100 counties</small>
+<h1>Historical sudden infant mortality</h1>
+<p>Explore small-area estimates, uncertainty and their performance in a later period.</p></div></header>
+<main><div class="grid"><section>
+<div class="selectors">
+<div><label for="metric">Map layer</label><select id="metric"></select></div>
+<div><label for="county">County</label><select id="county" aria-describedby="keys"></select></div></div>
+<div id="keys" class="hint">Use Tab and the arrow keys to explore, or select a county on the map. <a href="#detail">County results ↓</a></div>
+<p id="explain"></p>
+<svg viewBox="-500 -200 840 345" role="img" aria-label="North Carolina county map. Use the county selector for keyboard access." id="map"></svg>
+<div class="legend"><div id="ramp"></div><div id="ticks"></div><div id="unit"></div></div>
+<div class="between"><span id="hover" role="status"></span><button id="reset">Reset view</button></div>
+<p class="hint">North is up. Color represents the selected measure. Polygon area reflects geography, so a large county may have few births.</p>
+<div class="note" id="interpret"></div>
+<div class="guide"><h3>Two estimates of the same local test</h3><p class="hint">The original analysis used 19,999 simulated maps per period. The separate post-review calculation used 10 million per period with the same test and graph. The band measures simulation uncertainty across 200 Holm adjustments. <a href="../report/Study.html#p20">Read the precision supplement</a>.</p></div><details><summary>How to read the atlas</summary><p>Period labels use July 1974 to June 1978 and July 1979 to June 1984. Births are live births. Rates and latent intervals use deaths per 1,000 births. The standardized mortality ratio (SMR) compares each county with the crude state rate in its own period.</p>
+<p>H and L denote positive and negative centered Pearson residuals, first for the area and then for its neighbors on the historical contiguity graph. Adjusted probabilities refer to two-sided local Moran tests against a common-risk simulation with Holm correction over both periods. They do not represent the probability of a cluster.</p>
+<p>Local map projection is NAD27 Albers equal area. Boundaries are generalized. All figures are historical county summaries. No individual, causal, diagnostic or current risk interpretation applies.</p></details>
+</section><aside><div id="detail" tabindex="-1"></div></aside></div>
+<footer>Source &nbsp; <a href="https://cran.r-project.org/package=spData">spData 2.3.5</a> · nc.sids and sids.gpkg · CC0. &nbsp; <a href="../report/Study.html#p3">Sources and methods</a> &nbsp; / &nbsp; <a href="../results/areas.csv">County observations</a> &nbsp; / &nbsp; <a href="../results/precision.csv">Precision results</a></footer>
+</main><script>
+const rows=/*BUNDLE*/;
+const fields=[
+['bym','BYM2 mean · early period','Deaths per 1,000',0,7,0,'The fitted rate combines county history with information from neighbors and the state.','Use interval width and exceedance probability alongside the posterior mean. Smoothing cannot establish that an area is a hotspot.'],
+['width','BYM2 uncertainty · 90% interval width','Deaths per 1,000',0,6,0,'Upper minus lower posterior quantile of the early latent rate.','A wider interval indicates lower precision. It excludes the extra variability of a new count.'],
+['p','Probability above early state rate','Posterior probability',0,1,1,'Probability that the early latent rate exceeds the observed early statewide rate, held fixed.','This quantity has no multiplicity adjustment. It is a model-based description, separate from the local Moran tests.'],
+['arate','Observed rate · 1974–78','Deaths per 1,000',0,10,0,'Early deaths divided by early births, multiplied by 1,000.','County rates are unstable where births are sparse. A zero count is compatible with positive underlying risk.'],
+['brate','Observed rate · 1979–84','Deaths per 1,000',0,10,0,'Later observed rates use the same scale as the early observed rates.','These deaths were reserved for scoring after fitting. Later births supplied the exposure for each forecast.'],
+['abirths','Live births · 1974–78','Live births',0,22000,0,'Early period denominators.','The statewide rate weights counties by births. Most predictive comparisons weight counties equally.'],
+['apearson','Pearson residual · 1974–78','Observed minus expected in Poisson SDs',-7,7,1,'Expected deaths use the early statewide rate.','Residuals account for unequal Poisson variances. Extreme residuals alone do not determine local significance.'],
+['bpearson','Pearson residual · 1979–84','Observed minus expected in Poisson SDs',-7,7,1,'Expected deaths use the later statewide rate.','These residuals describe the later geography after the statewide change.'],
+['alocal','Local Moran I · 1974–78','Local Moran I',-5,5,1,'Positive values indicate similar signs for a county and its neighbors. Negative values indicate opposite signs.','Both high–high and low–low neighbors can yield positive values. Read local signs and the adjusted probabilities in the county results.'],
+['blocal','Local Moran I · 1979–84','Local Moran I',-5,5,1,'The later local statistics use their own state baseline and the original boundary graph.','These values describe association. Color magnitude alone cannot identify a statistically supported local cluster.'],
+['eb','Empirical Bayes · early period','Deaths per 1,000',0,7,0,'Gamma–Poisson pooling toward the early statewide rate.','This estimator borrows information across counties without using a geographic network.'],
+['iid','Independent hierarchy · early period','Deaths per 1,000',0,7,0,'Posterior mean from the nonspatial lognormal hierarchy.','This is the primary comparison for BYM2. They share the same intercept and overall scale priors.'],
+['score','Later log score · BYM2 minus IID','Natural log units',-2,2,1,'Orange favors BYM2. Blue favors the independent hierarchy.','A single realized count can strongly favor one predictive distribution. The study compares the mean across all 100 counties.']
+];
+const $=k=>document.getElementById(k),fmt=(x,d=2)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}),f=x=>fmt(x),num=x=>fmt(x,0);
+const palettes=[['#f1f5da','#b1debf','#4ab6ad','#107890','#173457'],['#155785','#84bdce','#f7f5e8','#e7a164','#9c361f']];
+let layer=fields[0],county=rows[0];
+const stroke=new Map();
+function color(x){let t=Math.max(0,Math.min(1,(x-layer[3])/(layer[4]-layer[3])))*4,i=Math.min(3,Math.floor(t)),c=palettes[layer[5]];
+return 'rgb('+[1,3,5].map(j=>Math.round(parseInt(c[i].slice(j,j+2),16)*(1-t+i)+parseInt(c[i+1].slice(j,j+2),16)*(t-i))).join(',')+')'}
+function label(r){return r.name+'  ·  '+fmt(r[layer[0]],layer[0]==='abirths'?0:2)}
+function choose(r){
+county=r;$('county').value=r.fips;
+for(const [key,path] of stroke)path.classList.toggle('chosen',key===r.fips);
+$('map').append(stroke.get(r.fips));$('hover').textContent=label(r);
+let h='<div class="between"><h2>'+r.name+'</h2><small>FIPS '+r.fips+'</small></div><div id="value">'+label(r).split('·')[1]+'</div><div class="hint">'+layer[1]+'</div>';
+h+='<table><tr><th>Observed</th><th>1974–78</th><th>1979–84</th></tr>';
+for(let [k,name,fn] of [['births','Live births',num],['deaths','Deaths',num],['rate','Rate',f],['expected','Expected',f],['smr','SMR',f],['pearson','Residual',f],['quad','Local signs',String],['local','Local I',x=>fmt(x,3)]])
+h+='<tr><th>'+name+'</th><td>'+fn(r['a'+k])+'</td><td>'+fn(r['b'+k])+'</td></tr>';
+h+='</table><h3>Local tests · Holm adjustment</h3><table class="precision"><tr><th>Maps per period</th><th>1974–78</th><th>1979–84</th></tr>';
+for(const [k,text] of [['holm','19,999 · original'],['new_holm','10M · supplement']])h+='<tr><th>'+text+'</th><td>'+fmt(r['a'+k],5)+'</td><td>'+fmt(r['b'+k],5)+'</td></tr>';
+h+='</table><div class="bands"><strong>10M · 95% simultaneous simulation bands</strong><br>Early &nbsp; '+fmt(r.anew_holm_lo,5)+' – '+fmt(r.anew_holm_hi,5)+'<br>Later &nbsp; '+fmt(r.bnew_holm_lo,5)+' – '+fmt(r.bnew_holm_hi,5)+'</div><h3>Early latent rates per 1,000</h3><table>';
+for(let [name,x] of [['Empirical Bayes',f(r.eb)],['Independent',f(r.iid)],['BYM2 (90% interval)',f(r.bym)+' ('+f(r.lo)+'–'+f(r.hi)+')'],['Pr(above state rate)',fmt(100*r.p,1)+'%']])h+='<tr><th>'+name+'</th><td>'+x+'</td></tr>';
+$('detail').innerHTML=h+'</table><h3>Later counts · BYM2</h3><p>'+f(r.count)+' expected, with 90% predictive interval '+r.cl+'–'+r.ch+'. Observed '+r.bdeaths+'.</p><p class="hint">Log score difference '+fmt(r.score,3)+' nats · Geographic group '+r.block+'</p>'}
+for(let r of rows){
+ $('county').add(new Option(r.name,r.fips));
+ let p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d',r.path);p.dataset.fips=r.fips;
+ p.onclick=()=>choose(r);p.onmouseenter=()=>$('hover').textContent=label(r);p.onmouseleave=()=>$('hover').textContent=label(county);
+ stroke.set(r.fips,p);$('map').append(p)}
+for(let x of fields)$('metric').add(new Option(x[1],x[0]));
+function draw(){
+layer=fields.find(x=>x[0]===$('metric').value);
+for(let r of rows)stroke.get(r.fips).setAttribute('fill',color(r[layer[0]]));
+$('ramp').style.background='linear-gradient(to right,'+palettes[layer[5]].join(',')+')';
+$('ticks').innerHTML=Array.from({length:5},(_,i)=>'<span>'+fmt(layer[3]+i*(layer[4]-layer[3])/4,layer[0]==='abirths'?0:2)+'</span>').join('');
+const clipped=rows.filter(r=>r[layer[0]]<layer[3]||r[layer[0]]>layer[4]).length;
+$('unit').textContent=layer[2]+(clipped?' · '+clipped+' outside color range. Select for exact value.':'');
+$('explain').textContent=layer[6];$('interpret').textContent=layer[7];choose(county)}
+$('metric').onchange=draw;$('county').onchange=()=>choose(rows.find(r=>r.fips===$('county').value));
+$('reset').onclick=()=>{$('metric').selectedIndex=0;county=rows[0];draw()};draw()
+</script></body></html>

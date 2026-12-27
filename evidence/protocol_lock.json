@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-27T04:41:09.548914+00:00",
+  "sha256": {
+    "docs/Protocol.md": "d3537857dcaa3c334371a2c7c04fbc301a765204860bf05178a63af24e3afcce",
+    "evidence/sources.json": "ac34db2b748856c7a6b276dd649bd8124d44b2c179d69d6967fa3c1190c0036d",
+    "code/01_extract.R": "249f7ef4fcea39ff9ed25f2cba09753b8186a19c9043ba6a580d8a3c2eb73683",
+    "code/02_geography.py": "fac4906cf63770614519f10bc89547db357e571aee3520b6d03f5296aa33eaf0",
+    "results/design.csv": "a280fa9265b94a2fafe4827bfb3914069398bd37150be2f6dc3afe3e0b5f61de",
+    "results/edges.csv": "3205eda291be56c7714ebf2a4e46ec2886764998c4350a1ee862c1153a993d3d",
+    "results/geography.csv": "d7e300da6764ddcd58f47df817d2b76a49cacbd304a13664e45c2ce660375185",
+    "results/boundary.json": "d144c7e50987ca486c33a42ba5656c531fae65ca235b7533a8f2ae0d2c5fecc1",
+    "results/outlines.json": "d09e91eff07547a19b71ac513331d3d0427e4c0406c1d607f11abb903f5db7c1",
+    "private/index/late.csv": "a00bab12d6acfe9779f348aa04c20b0aaf4ecbe580325eb5c49c9229b1123278"
+  }
+}
